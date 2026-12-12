@@ -29,16 +29,19 @@ directory, together with the rules under [`rules/`](./rules/) into a rules
 directory:
 
 ```sh
-./install.sh --global   # into ~/.claude/skills and ~/.claude/rules
-./install.sh            # into ./.claude/skills and ./.claude/rules of the
+./install.py --global   # into ~/.claude/skills and ~/.claude/rules
+./install.py            # into ./.claude/skills and ./.claude/rules of the
                         # current directory, assumed to be a Claude-powered project
-./install.sh --uninstall --global   # remove the links --global created
+./install.py --uninstall --global   # remove the links --global created
 ```
 
-The destinations can be overridden with `SKILLS_DIR` and `RULES_DIR`. On
-install, an existing correct symlink is left alone; anything else already at
-a destination is refused, never overwritten. On uninstall, only a symlink
-pointing at this repo is removed; anything else is refused.
+The installer is driven by the [`vendor/extension-installer`](./vendor/extension-installer/)
+engine, a git submodule of this repo; the configuration it runs lives at the
+top of [`install.py`](./install.py). Destinations can be overridden with
+`SKILLS_DIR` and `RULES_DIR`. On install, an existing correct symlink is left
+alone; anything else already at a destination is backed up, never overwritten.
+On uninstall, only a symlink pointing at this repo is removed; anything else
+is refused.
 
 ## Requirements
 
@@ -51,7 +54,8 @@ pointing at this repo is removed; anything else is refused.
 
 ```
 SKILL.md                          - the skill itself: workflow, reasoning, when to use which script
-install.sh                        - symlink the skill and its rules into Claude Code's directories
+install.py                        - configuration plus entry point; delegates to the vendored engine
+vendor/extension-installer/       - the installer engine, vendored as a git submodule
 rules/feature-branching.md        - the "ask before starting substantial work" rule, installed into the global rules directory
 scripts/land-to-dev.sh            - rebase the current worktree branch onto dev, then fast-forward dev
 scripts/drop-specs.sh             - remove a branch's .spec/ in one commit, after any promotion/inbox, before landing
