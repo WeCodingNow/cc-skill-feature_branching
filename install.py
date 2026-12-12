@@ -15,7 +15,7 @@ CONFIG = {
     "name": "feature-branching",
     "entries": [
         {"kind": "skill", "source": "."},
-        {"kind": "rule", "source": "rules/feature-branching.md"},
+        {"kind": "rule", "source": "rules/feature-branching.md", "name": "feature-branching.md"},
     ],
 }
 
