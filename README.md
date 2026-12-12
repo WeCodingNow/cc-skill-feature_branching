@@ -24,12 +24,21 @@ rule.
 ## Install
 
 This repo *is* the skill — Claude Code loads a skill from a directory
-containing a `SKILL.md`. To make it available globally, symlink it into your
-skills directory:
+containing a `SKILL.md`. Run the installer to symlink it into a skills
+directory, together with the rules under [`rules/`](./rules/) into a rules
+directory:
 
 ```sh
-ln -s /path/to/cc-skill-feature_branching ~/.claude/skills/feature-branching
+./install.sh --global   # into ~/.claude/skills and ~/.claude/rules
+./install.sh            # into ./.claude/skills and ./.claude/rules of the
+                        # current directory, assumed to be a Claude-powered project
+./install.sh --uninstall --global   # remove the links --global created
 ```
+
+The destinations can be overridden with `SKILLS_DIR` and `RULES_DIR`. On
+install, an existing correct symlink is left alone; anything else already at
+a destination is refused, never overwritten. On uninstall, only a symlink
+pointing at this repo is removed; anything else is refused.
 
 ## Requirements
 
@@ -42,6 +51,8 @@ ln -s /path/to/cc-skill-feature_branching ~/.claude/skills/feature-branching
 
 ```
 SKILL.md                          - the skill itself: workflow, reasoning, when to use which script
+install.sh                        - symlink the skill and its rules into Claude Code's directories
+rules/feature-branching.md        - the "ask before starting substantial work" rule, installed into the global rules directory
 scripts/land-to-dev.sh            - rebase the current worktree branch onto dev, then fast-forward dev
 scripts/drop-specs.sh             - remove a branch's .spec/ in one commit, after any promotion/inbox, before landing
 scripts/list-spec-inbox.sh        - print .spec-inbox/ entries with their frontmatter description (or a warning if missing)
